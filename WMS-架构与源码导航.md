@@ -80,7 +80,7 @@ flowchart TB
 
 | 位置或组件 | 版本与作用 |
 | --- | --- |
-| 根 `pom.xml` | 平台 6.1.0，JDK 21，Spring Boot 4.1.2，Spring Cloud 2025.1.4。默认 dev，另有 prod。Maven 在处理资源时替换 `@profiles.active@`、`@nacos.server@` 等标记。 |
+| 根 `pom.xml` | 平台 6.1.0，JDK 25，Spring Boot 4.1.2，Spring Cloud 2025.1.4。默认 dev，另有 prod。Maven 在处理资源时替换 `@profiles.active@`、`@nacos.server@` 等标记。 |
 | `ruoyi-common-alibaba-bom` | Spring Cloud Alibaba 2025.1.0.0，Dubbo 3.3.6，Nacos Client 3.3.0，Seata 2.6.0。实际注册、调用及事务状态由服务依赖与配置决定。 |
 | 关系型数据 | MyBatis-Plus 3.5.18、MPJ 1.5.9、动态数据源 4.6.0 与 HikariCP。MapStruct Plus 在编译期参与对象转换。 |
 | 登录与缓存 | Sa-Token 1.46.0、Redisson 4.8.0、Lock4j 2.2.7。Spring Cache 与本地缓存适配见 redis 模块。 |
@@ -518,7 +518,7 @@ flowchart TB
 
 1. 工作区根目录的一次性命令为 `docker compose -f compose.white-wms.yaml run --rm setup`。依赖容器会启动。MySQL 在空数据卷首次初始化时执行 `ry-cloud.sql`。已有数据卷不会因重启自动补表。
 2. `setup` 从 `script/config/nacos` 读取 `application-common.yml`、`datasource.yml`、`ruoyi-system.yml`、`ruoyi-resource.yml`、`ruoyi-auth.yml` 和 `ruoyi-gateway.yml`。它仅在 public / DEFAULT_GROUP 中补缺失项，已有配置保持原值。
-3. 在后端用 JDK 21 启动 System、Resource、Auth、Gateway 四个入口，先提供用户与资源能力，再联调认证和网关。这个顺序是便于排错的建议。前端按 `package.json` 使用支持的 Node 版本和 pnpm，安装依赖后用 `pnpm dev`，开发端口配置为 80。
+3. 在后端用 JDK 25 启动 System、Resource、Auth、Gateway 四个入口，先提供用户与资源能力，再联调认证和网关。这个顺序是便于排错的建议。前端按 `package.json` 使用支持的 Node 版本和 pnpm，安装依赖后用 `pnpm dev`，开发端口配置为 80。
 4. 按需扩展。代码生成需增加 gen 配置及服务。审批需增加 workflow 配置、库表及服务。调度或 AI 各需相应服务端、应用配置及其数据库。文件上传还要有有效的对象存储配置。
 
 后端容器构建先在后端仓库执行 `.\mvnw.cmd -DskipTests package`，再构建镜像。各应用的 Dockerfile 使用对应 `target/*.jar`。前端 `pnpm build` 默认输出 dist，部署模板把宿主机 `/docker/nginx/html` 映射到 Nginx 静态目录。页面路由回退到 index.html，`/prod-api/` 反代至网关并关闭缓冲。

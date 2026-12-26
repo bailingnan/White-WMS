@@ -35,7 +35,7 @@ dubbo:
 
 spring:
   threads:
-    # 开启虚拟线程 仅jdk21可用
+    # 开启虚拟线程 需要 JDK 21 及以上版本
     virtual:
       enabled: true
   task:
