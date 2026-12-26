@@ -137,11 +137,8 @@ services:
     privileged: true
     network_mode: "host"
 
-  # 构建 Java 镜像前，先在项目根目录执行 ./mvnw -DskipTests package 生成各模块的 JAR。
   ruoyi-monitor:
     image: ruoyi/ruoyi-monitor:6.1.0
-    build:
-      context: ../../ruoyi-visual/ruoyi-monitor
     container_name: ruoyi-monitor
     environment:
       # 时区上海
@@ -158,8 +155,6 @@ services:
 
   ruoyi-snailjob-server:
     image: ruoyi/ruoyi-snailjob-server:6.1.0
-    build:
-      context: ../../ruoyi-visual/ruoyi-snailjob-server
     container_name: ruoyi-snailjob-server
     environment:
       # 时区上海
@@ -174,8 +169,6 @@ services:
 
   ruoyi-snailai-server:
     image: ruoyi/ruoyi-snailai-server:6.1.0
-    build:
-      context: ../../ruoyi-visual/ruoyi-snailai-server
     container_name: ruoyi-snailai-server
     environment:
       # 时区上海
@@ -196,8 +189,6 @@ services:
 
   ruoyi-gateway:
     image: ruoyi/ruoyi-gateway:6.1.0
-    build:
-      context: ../../ruoyi-gateway
     container_name: ruoyi-gateway
     environment:
       # 时区上海
@@ -214,8 +205,6 @@ services:
 
   ruoyi-auth:
     image: ruoyi/ruoyi-auth:6.1.0
-    build:
-      context: ../../ruoyi-auth
     container_name: ruoyi-auth
     environment:
       # 时区上海
@@ -232,8 +221,6 @@ services:
 
   ruoyi-system:
     image: ruoyi/ruoyi-system:6.1.0
-    build:
-      context: ../../ruoyi-modules/ruoyi-system
     container_name: ruoyi-system
     environment:
       # 时区上海
@@ -250,8 +237,6 @@ services:
 
   ruoyi-gen:
     image: ruoyi/ruoyi-gen:6.1.0
-    build:
-      context: ../../ruoyi-modules/ruoyi-gen
     container_name: ruoyi-gen
     environment:
       # 时区上海
@@ -268,8 +253,6 @@ services:
 
   ruoyi-job:
     image: ruoyi/ruoyi-job:6.1.0
-    build:
-      context: ../../ruoyi-modules/ruoyi-job
     container_name: ruoyi-job
     environment:
       # 时区上海
@@ -288,8 +271,6 @@ services:
 
   ruoyi-resource:
     image: ruoyi/ruoyi-resource:6.1.0
-    build:
-      context: ../../ruoyi-modules/ruoyi-resource
     container_name: ruoyi-resource
     environment:
       # 时区上海
@@ -306,8 +287,6 @@ services:
 
   ruoyi-workflow:
     image: ruoyi/ruoyi-workflow:6.1.0
-    build:
-      context: ../../ruoyi-modules/ruoyi-workflow
     container_name: ruoyi-workflow
     environment:
       # 时区上海
@@ -324,8 +303,6 @@ services:
 
   ruoyi-ai:
     image: ruoyi/ruoyi-ai:6.1.0
-    build:
-      context: ../../ruoyi-modules/ruoyi-ai
     container_name: ruoyi-ai
     environment:
       # 时区上海
