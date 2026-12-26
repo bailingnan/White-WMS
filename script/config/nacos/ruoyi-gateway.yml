@@ -14,7 +14,6 @@ security:
       - /*/v3/api-docs
       - /*/error
       - /csrf
-      - /warm-flow-ui/**
       - /snail-chat/**
       - /api/snail/chat/**
 
@@ -50,15 +49,7 @@ spring:
               predicates:
                 - Path=/auth/**
               filters:
-                - StripPrefix=1
-            # 代码生成
-            - id: ruoyi-gen
-              uri: lb://ruoyi-gen
-              predicates:
-                - Path=/tool/**
-              filters:
-                - StripPrefix=1
-            # 系统模块
+                - StripPrefix=1            # 系统模块
             - id: ruoyi-system
               uri: lb://ruoyi-system
               predicates:
@@ -78,20 +69,7 @@ spring:
               predicates:
                 - Path=/snail-ai/**
               filters:
-                - StripPrefix=1
-            # workflow服务
-            - id: ruoyi-workflow
-              uri: lb://ruoyi-workflow
-              predicates:
-                - Path=/workflow/**
-              filters:
-                - StripPrefix=1
-            # warm-flow服务
-            - id: warm-flow
-              uri: lb://ruoyi-workflow
-              predicates:
-                - Path=/warm-flow-ui/**,/warm-flow/**
-            # 演示服务
+                - StripPrefix=1            # 演示服务
             - id: ruoyi-demo
               uri: lb://ruoyi-demo
               predicates:

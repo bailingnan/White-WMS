@@ -235,22 +235,6 @@ services:
     privileged: true
     network_mode: "host"
 
-  ruoyi-gen:
-    image: ruoyi/ruoyi-gen:6.1.0
-    container_name: ruoyi-gen
-    environment:
-      # 时区上海
-      TZ: Asia/Shanghai
-    ports:
-      - "9202:9202"
-    volumes:
-      # 配置文件
-      - /docker/ruoyi-gen/logs/:/ruoyi/gen/logs
-      # skywalking 探针
-      - /docker/skywalking/agent/:/ruoyi/skywalking/agent
-    privileged: true
-    network_mode: "host"
-
   ruoyi-job:
     image: ruoyi/ruoyi-job:6.1.0
     container_name: ruoyi-job
@@ -280,22 +264,6 @@ services:
     volumes:
       # 配置文件
       - /docker/ruoyi-resource/logs/:/ruoyi/resource/logs
-      # skywalking 探针
-      - /docker/skywalking/agent/:/ruoyi/skywalking/agent
-    privileged: true
-    network_mode: "host"
-
-  ruoyi-workflow:
-    image: ruoyi/ruoyi-workflow:6.1.0
-    container_name: ruoyi-workflow
-    environment:
-      # 时区上海
-      TZ: Asia/Shanghai
-    ports:
-      - "9205:9205"
-    volumes:
-      # 配置文件
-      - /docker/ruoyi-workflow/logs/:/ruoyi/workflow/logs
       # skywalking 探针
       - /docker/skywalking/agent/:/ruoyi/skywalking/agent
     privileged: true

@@ -154,7 +154,6 @@ logging:
     com.alibaba.nacos: error
     org.mybatis.spring.mapper: error
     org.apache.fury: warn
-    com.yomahub.liteflow: warn
     org.anyline: warn
     io.micrometer: error
     # 临时处理 spring 调整日志级别导致启动警告问题 不影响使用等待 alibaba 适配
@@ -224,8 +223,6 @@ xss:
   enabled: true
   excludeUrls:
     - /system/notice
-    - /warm-flow/save-json
-
 # 接口文档配置
 springdoc:
   api-docs:
