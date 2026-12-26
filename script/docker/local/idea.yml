@@ -1,0 +1,25 @@
+# 只由 .run 下的 WMS 本地运行配置加载，保留 Nacos 中的原始配置。
+dubbo:
+  protocol:
+    # 并行启动时固定端口，避免多个提供方同时探测 20880。
+    port: 3${server.port}
+
+snail-job:
+  # 对应 ry-job.sj_group_config，与 Nacos 的 public 命名空间无关。
+  namespace: dev
+
+# Seata Server 2.6 镜像自带的旧 Nacos 客户端不能注册到 Nacos 3.3。
+# 使用单机直连。是否开启分布式事务仍由 application-common.yml 控制。
+seata:
+  config:
+    type: file
+  registry:
+    type: file
+  service:
+    vgroup-mapping:
+      ruoyi-auth-group: default
+      ruoyi-system-group: default
+      ruoyi-resource-group: default
+      ruoyi-workflow-group: default
+    grouplist:
+      default: 127.0.0.1:8091

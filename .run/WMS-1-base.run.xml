@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="WMS 1 - 基础服务" type="CompoundRunConfigurationType" folderName="WMS Local">
+    <toRun name="WMS ruoyi-system" type="SpringBootApplicationConfigurationType" />
+    <toRun name="WMS ruoyi-resource" type="SpringBootApplicationConfigurationType" />
+    <toRun name="WMS ruoyi-snailjob-server" type="SpringBootApplicationConfigurationType" />
+    <toRun name="WMS ruoyi-snailai-server" type="SpringBootApplicationConfigurationType" />
+    <toRun name="WMS ruoyi-monitor" type="SpringBootApplicationConfigurationType" />
+    <method v="2" />
+  </configuration>
+</component>

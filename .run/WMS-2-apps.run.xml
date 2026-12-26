@@ -1,0 +1,13 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="WMS 2 - 应用与示例" type="CompoundRunConfigurationType" folderName="WMS Local">
+    <toRun name="WMS ruoyi-auth" type="SpringBootApplicationConfigurationType" />
+    <toRun name="WMS ruoyi-gateway" type="SpringBootApplicationConfigurationType" />
+    <toRun name="WMS ruoyi-gen" type="SpringBootApplicationConfigurationType" />
+    <toRun name="WMS ruoyi-job" type="SpringBootApplicationConfigurationType" />
+    <toRun name="WMS ruoyi-workflow" type="SpringBootApplicationConfigurationType" />
+    <toRun name="WMS ruoyi-ai" type="SpringBootApplicationConfigurationType" />
+    <toRun name="WMS ruoyi-demo" type="SpringBootApplicationConfigurationType" />
+    <toRun name="WMS ruoyi-test-mq" type="SpringBootApplicationConfigurationType" />
+    <method v="2" />
+  </configuration>
+</component>

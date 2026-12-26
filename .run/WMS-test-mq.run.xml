@@ -1,0 +1,13 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="WMS ruoyi-test-mq" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" folderName="WMS Local">
+    <option name="ACTIVE_PROFILES" value="dev" />
+    <module name="ruoyi-test-mq" />
+    <option name="SHORTEN_COMMAND_LINE" value="ARGS_FILE" />
+    <option name="SPRING_BOOT_MAIN_CLASS" value="org.dromara.stream.RuoYiTestMqApplication" />
+    <option name="VM_PARAMETERS" value="-Xms96m -Xmx512m -XX:ActiveProcessorCount=2 -Dspring.config.additional-location=file:./script/docker/local/idea.yml" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

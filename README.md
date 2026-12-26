@@ -17,6 +17,8 @@
 
 ## 参考文档
 
+在 Windows 上调试全部 13 个应用，请看 [本地启动指南](script/docker/local/README.md)。从后端根目录执行 `./script/docker/local.ps1` 启动依赖，再用 IDEA 的 `WMS Local` 分组调试。
+
 使用框架前请仔细阅读文档重点注意事项
 <br>
 >[初始化项目 必看](https://plus-doc.dromara.org/#/ruoyi-cloud-plus/quickstart/init)
