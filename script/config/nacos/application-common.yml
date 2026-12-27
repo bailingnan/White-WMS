@@ -244,13 +244,22 @@ springdoc:
 # seata配置
 seata:
   # 是否启用
-  enabled: false
+  enabled: true
   # Seata 应用编号，默认为应用名
   application-id: ${spring.application.name}
   # Seata 事务组编号，用于 TC 集群名
   tx-service-group: ${spring.application.name}-group
+  # 两套 Compose 均使用单机 TC。Seata 2.6 镜像不向 Nacos 3.3 注册，客户端通过地址直连。
+  service:
+    vgroup-mapping:
+      ruoyi-auth-group: default
+      ruoyi-system-group: default
+      ruoyi-resource-group: default
+      ruoyi-workflow-group: default
+    grouplist:
+      default: ${SEATA_TC_ADDR:127.0.0.1:8091}
   config:
-    type: nacos
+    type: file
     nacos:
       server-addr: ${spring.cloud.nacos.server-addr}
       group: ${spring.cloud.nacos.config.group}
@@ -259,7 +268,7 @@ seata:
       password: ${spring.cloud.nacos.password}
       data-id: seata-server.properties
   registry:
-    type: nacos
+    type: file
     nacos:
       application: ruoyi-seata-server
       server-addr: ${spring.cloud.nacos.server-addr}
@@ -267,5 +276,5 @@ seata:
       username: ${spring.cloud.nacos.username}
       password: ${spring.cloud.nacos.password}
       namespace: public
-  # 关闭自动代理
+  # 由 dynamic-datasource 代理实际数据源，避免对路由数据源重复代理
   enable-auto-data-source-proxy: false

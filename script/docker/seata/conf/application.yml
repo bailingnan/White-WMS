@@ -117,28 +117,21 @@ seata:
         xss:
           keywords: ["<script>", "</script>", "javascript:", "vbscript:"]
   store:
-    # support: file 、 db 、 redis 、 raft
-    mode: file
+    # TC 使用 MySQL 持久化会话和锁。config、registry 的 file 表示本地配置和直连。
+    mode: db
     session:
-      mode: file
+      mode: db
     lock:
-      mode: file
-    file:
-      dir: sessionStore
-      max-branch-session-size: 16384
-      max-global-session-size: 512
-      file-write-buffer-cache-size: 16384
-      session-reload-read-size: 100
-      flush-disk-mode: async
+      mode: db
     db:
       datasource: hikari
       db-type: mysql
-      driver-class-name: com.mysql.jdbc.Driver
-      url: jdbc:mysql://127.0.0.1:3306/seata?rewriteBatchedStatements=true
-      user: root
-      password: root
-      min-conn: 10
-      max-conn: 100
+      driver-class-name: com.mysql.cj.jdbc.Driver
+      url: jdbc:mysql://${SEATA_DB_HOST:127.0.0.1}:3306/ry-seata?useUnicode=true&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true
+      user: ${SEATA_DB_USER:root}
+      password: ${SEATA_DB_PASSWORD}
+      min-conn: 5
+      max-conn: 30
       global-table: global_table
       branch-table: branch_table
       lock-table: lock_table

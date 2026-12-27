@@ -13,7 +13,7 @@ services:
     image: mysql:8.4.9
     environment:
       TZ: Asia/Shanghai
-      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_PASSWORD: &mysql-password root
     command:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_general_ci
@@ -31,8 +31,10 @@ services:
         - CMD-SHELL
         - >-
           MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysql -h127.0.0.1 -uroot -e
-          'SELECT 1 FROM `ry-cloud`.sys_user, `ry-job`.sj_job_executor,
-          `ry-workflow`.undo_log, `ry-ai`.sai_app LIMIT 0'
+          'SELECT 1 FROM `ry-cloud`.sys_user, `ry-cloud`.undo_log,
+          `ry-job`.sj_job_executor, `ry-ai`.sai_app,
+          `ry-seata`.global_table, `ry-seata`.branch_table, `ry-seata`.lock_table,
+          `ry-seata`.distributed_lock, `ry-seata`.vgroup_table LIMIT 0'
 
   redis:
     image: redis:8.6.3
@@ -226,22 +228,25 @@ services:
           echo "$$topics" | grep -Fxq "$$topic" || sh mqadmin updateTopic -b rmqbroker:10911 -t "$$topic"
         done
 
-  # 单机 TC 使用文件存储，无需另建 ry-seata。客户端开关由 Nacos 控制。
+  # 单机 TC 直连同一 Compose 网络的 MySQL，客户端开关由 Nacos 控制。
   seata-server:
     image: apache/seata-server:2.6.0
+    depends_on:
+      mysql:
+        condition: service_healthy
     environment:
       TZ: Asia/Shanghai
-      JAVA_TOOL_OPTIONS: -XX:ActiveProcessorCount=2
+      JAVA_OPT: -XX:ActiveProcessorCount=2
       JVM_XMS: 128m
       JVM_XMX: 384m
       SEATA_IP: 127.0.0.1
       SEATA_PORT: 8091
-      SEATA_STORE_FILE_DIR: /data/sessionStore
+      SEATA_DB_HOST: mysql
+      SEATA_DB_PASSWORD: *mysql-password
     ports:
       - "127.0.0.1:8091:8091"
     volumes:
       - ./seata/conf/application.yml:/seata-server/resources/application.yml:ro
-      - seata-data:/data
     healthcheck:
       <<: *health
       test: ["CMD", "bash", "-c", "true > /dev/tcp/127.0.0.1/8091"]
@@ -254,4 +259,3 @@ volumes:
   rabbitmq-data:
   kafka-data:
   rocketmq-data:
-  seata-data:

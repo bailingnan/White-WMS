@@ -6,7 +6,7 @@ services:
       # 时区上海
       TZ: Asia/Shanghai
       # root 密码
-      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_PASSWORD: &mysql-password root
       # 初始化数据库
       MYSQL_DATABASE: ry-cloud
     ports:
@@ -16,6 +16,21 @@ services:
       - /docker/mysql/data/:/var/lib/mysql/
       # 配置挂载
       - /docker/mysql/conf/:/etc/mysql/conf.d/
+      # 新卷先在 MYSQL_DATABASE 业务库建 AT 表，再初始化 TC 独立库。
+      - ../sql/seata-at.sql:/docker-entrypoint-initdb.d/01-seata-at.sql:ro
+      - ../sql/ry-seata.sql:/docker-entrypoint-initdb.d/02-ry-seata.sql:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysql -h127.0.0.1 -uroot -e
+          'SELECT 1 FROM `ry-cloud`.undo_log, `ry-seata`.global_table,
+          `ry-seata`.branch_table, `ry-seata`.lock_table,
+          `ry-seata`.distributed_lock, `ry-seata`.vgroup_table LIMIT 0'
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
     command:
       --character-set-server=utf8mb4
       --collation-server=utf8mb4_general_ci
@@ -102,6 +117,9 @@ services:
   seata-server:
     image: apache/seata-server:2.6.0
     container_name: seata-server
+    depends_on:
+      mysql:
+        condition: service_healthy
     ports:
       - "7091:7091"
       - "8091:8091"
@@ -110,8 +128,9 @@ services:
       # 注意 此处ip如果是外网使用 要改为外网ip
       # SEATA_IP: 127.0.0.1
       SEATA_PORT: 8091
+      SEATA_DB_PASSWORD: *mysql-password
     volumes:
-      - /docker/seata/conf/application.yml:/seata-server/resources/application.yml
+      - ./seata/conf/application.yml:/seata-server/resources/application.yml:ro
       - /docker/seata/logs/:/root/logs/seata
     privileged: true
     network_mode: "host"
