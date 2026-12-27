@@ -9,10 +9,6 @@ CREATE DATABASE `ry-job`;
 USE `ry-job`;
 SOURCE /wms/sql/ry-job.sql
 
-CREATE DATABASE `ry-workflow`;
-USE `ry-workflow`;
-SOURCE /wms/sql/ry-workflow.sql
-
 CREATE DATABASE `ry-ai`;
 USE `ry-ai`;
 SOURCE /wms/sql/ry-ai.sql
